@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1,roc_auc
+KNN (k=151),0.786,0.818,0.583,0.681,0.863
