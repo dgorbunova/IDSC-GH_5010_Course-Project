@@ -56,7 +56,8 @@ IDSC-GH_5010_Course-Project/
 │   ├── 07_full_decision_tree.ipynb
 │   ├── 08_gradient_boosting_classifier.ipynb
 │   ├── 09_kmeans.ipynb
-│   └── 10_final_evaluation.ipynb
+│   ├── 10_final_evaluation.ipynb
+│   └── 11_feature_engineering_comparison.ipynb
 ├── results/
 ├── src/
 │   ├── data_preparation.py
@@ -90,8 +91,9 @@ Run the notebooks in numerical order, executing each notebook from top to bottom
 
 9. `09_kmeans.ipynb` : Explore booking clusters using K-Means and assess cluster characteristics and stability.
 
-10. `10_final_evaluation.ipynb` —:Compare validation results, evaluate all supervised models on the test set and simulate hotel follow-up strategies.
+10. `10_final_evaluation.ipynb` : Compare validation results, evaluate all supervised models on the test set and simulate hotel follow-up strategies.
 
+11. `11_feature_engineering_comparison.ipynb` : Compare Gradient Boosting performance with and without engineered features using validation data.
 
 ## Gradient Boosting Grid Search
 
