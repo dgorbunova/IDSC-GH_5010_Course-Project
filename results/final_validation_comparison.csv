@@ -1,0 +1,8 @@
+model,feature_version,accuracy,precision,recall,f1,roc_auc
+Majority baseline,all features,0.608,0.0,0.0,0.0,0.5
+Rule baseline,all features,0.732,0.764,0.459,0.573,0.6836952321999215
+Decision stump,all features,0.734,1.0,0.322,0.487,0.661
+Logistic regression,all features,0.781,0.856,0.531,0.656,0.865
+KNN,all features,0.788,0.831,0.575,0.68,0.865
+Decision tree,all features,0.808,0.797,0.684,0.736,0.874
+Gradient boosting,all features,0.812,0.816,0.672,0.737,0.895

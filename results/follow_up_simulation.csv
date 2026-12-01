@@ -1,0 +1,3 @@
+strategy,capacity_fraction,capacity_bookings,validation_cutoff,test_cancellations_captured,test_capture_rate,test_precision
+Model top-risk bookings,0.2,3557,0.7306902043548663,2870,0.4062853907134768,0.8068597132414956
+Random bookings,0.2,3557,,1422,0.20130237825594563,0.3997750913691313
