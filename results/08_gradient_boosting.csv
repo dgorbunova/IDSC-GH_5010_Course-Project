@@ -1,2 +1,2 @@
 model,accuracy,precision,recall,f1,roc_auc
-Gradient Boosting,0.812,0.816,0.672,0.737,0.895
+Gradient Boosting,0.813,0.816,0.677,0.74,0.895
