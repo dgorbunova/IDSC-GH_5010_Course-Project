@@ -62,10 +62,10 @@ def make_model(name):
             random_state=RANDOM_STATE,
         ),
         "Gradient boosting": GradientBoostingClassifier(
-            n_estimators=200,
-            max_depth=3,
-            learning_rate=0.20,
-            min_samples_leaf=200,
+            n_estimators=300,
+            max_depth=4,
+            learning_rate=0.10,
+            min_samples_leaf=25,
             random_state=7,
         ),
     }
@@ -198,42 +198,38 @@ def plot_confusion_matrix(model, x_test, y_test):
     plt.close(fig)
 
 
-def follow_up_simulation(model, x_val, x_test, y_test, capacity_fraction=0.20):
-    """Use validation to set a fixed capacity, then score it on test."""
-    val_scores = model.predict_proba(x_val)[:, 1]
+def follow_up_simulation(model, x_test, y_test, capacity_fraction=0.20):
+    # get cancellation probabilities from the final model
     test_scores = model.predict_proba(x_test)[:, 1]
 
-    capacity = int(round(len(x_val) * capacity_fraction))
-    capacity = max(1, min(capacity, len(x_val), len(x_test)))
-    validation_cutoff = np.sort(val_scores)[-capacity]
+    # hotel can contact 20% of bookings
+    capacity = max(1, int(round(len(x_test) * capacity_fraction)))
 
+    # select bookings with the highest cancellation risk
     model_indices = np.argsort(-test_scores)[:capacity]
+
+    # compare against contacting random bookings
     random_indices = np.random.default_rng(RANDOM_STATE).choice(
         len(x_test), size=capacity, replace=False
     )
+
     total_cancellations = int(y_test.sum())
     model_captured = int(y_test.iloc[model_indices].sum())
     random_captured = int(y_test.iloc[random_indices].sum())
 
-    return pd.DataFrame(
-        [
-            {
-                "strategy": "Model top-risk bookings",
-                "capacity_fraction": capacity_fraction,
-                "capacity_bookings": capacity,
-                "validation_cutoff": validation_cutoff,
-                "test_cancellations_captured": model_captured,
-                "test_capture_rate": model_captured / total_cancellations,
-                "test_precision": model_captured / capacity,
-            },
-            {
-                "strategy": "Random bookings",
-                "capacity_fraction": capacity_fraction,
-                "capacity_bookings": capacity,
-                "validation_cutoff": np.nan,
-                "test_cancellations_captured": random_captured,
-                "test_capture_rate": random_captured / total_cancellations,
-                "test_precision": random_captured / capacity,
-            },
-        ]
-    )
+    return pd.DataFrame([
+        {
+            "strategy": "Model top-risk bookings",
+            "capacity_bookings": capacity,
+            "test_cancellations_captured": model_captured,
+            "test_capture_rate": model_captured / total_cancellations,
+            "test_precision": model_captured / capacity,
+        },
+        {
+            "strategy": "Random bookings",
+            "capacity_bookings": capacity,
+            "test_cancellations_captured": random_captured,
+            "test_capture_rate": random_captured / total_cancellations,
+            "test_precision": random_captured / capacity,
+        },
+    ])
